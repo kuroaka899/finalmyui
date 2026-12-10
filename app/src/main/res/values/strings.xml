@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MuuiShortlinks</string>
+    <string name="subtitle">Bypass semua skip link, cepat dan tanpa ribet.</string>
+    <string name="hint_url">Tempel link di sini (https://…)</string>
+    <string name="btn_paste">Tempel</string>
+    <string name="btn_bypass">Gas Bypass</string>
+    <string name="btn_copy">Salin</string>
+    <string name="btn_open">Buka</string>
+    <string name="btn_share">Bagikan</string>
+    <string name="result_title">Link tujuan</string>
+    <string name="multi_result_title">Tautan pada hasil</string>
+    <string name="loading_process">Lagi memproses link… ✨</string>
+    <string name="loading_wait">Sabar ya bub, sebentar lagi kok~</string>
+    <string name="supported_title">Layanan yang didukung</string>
+    <string name="supported_sub">Link dari domain berikut bisa langsung di-bypass</string>
+    <string name="err_empty">Linknya belum diisi nih bub, tempel dulu yaa 🥺</string>
+    <string name="err_no_browser">Yah, nggak ada aplikasi buat buka link ini bub 🥲</string>
+    <string name="copied">Yeay, link udah disalin bub! ✨</string>
+    <string name="clipboard_empty">Clipboard-nya kosong bub, salin link dulu yaa 🥺</string>
+    <string name="footer">MuuiShortlinks by Mujotz</string>
+    <string name="splash_loading">Memuat</string>
+    <string name="splash_skip">Lewati ›</string>
+    <string name="tab_skip">Skip Link</string>
+    <string name="tab_dl">Download All</string>
+    <string name="dl_badge">26 PLATFORM</string>
+    <string name="dl_hero_title">Download All-in-One</string>
+    <string name="dl_hero_sub">Bebas unduh video, audio, dan foto kualitas terbaik dari 26 platform langsung di satu tempat</string>
+    <string name="dl_hint">Tempel link TikTok, IG, YouTube…</string>
+    <string name="dl_btn_fetch">Ambil Media</string>
+    <string name="dl_loading">Lagi ngambil medianya bub… ✨</string>
+    <string name="dl_choose">Pilih format, lalu unduh.</string>
+    <string name="dl_btn_download">Unduh</string>
+    <string name="dl_started">Unduhan dimulai, cek notifikasi ya bub... 💕</string>
+    <string name="dl_started_many">%1$d file mulai diunduh, cek notifikasi ya bub... 💕</string>
+    <string name="dl_no_format">Hmm, formatnya nggak ada yang bisa diunduh nih bub 🥺</string>
+    <string name="dl_platform_title">Platform yang didukung</string>
+    <string name="dl_platform_sub">Video, audio, dan foto dari satu tempat</string>
+    <string name="dl_stat_views">Tayangan</string>
+    <string name="dl_stat_likes">Suka</string>
+    <string name="dl_stat_comments">Komentar</string>
+    <string name="dl_stat_shares">Bagikan</string>
+    <string name="bp_loading_title">Lagi nge-bypass link</string>
+    <string name="bp_loading_sub">Sabar ya bub, linknya lagi dibukain~</string>
+    <string name="dl_fetch_title">Lagi ngambil media</string>
+    <string name="dl_fetch_sub">Bentar ya bub, lagi nyari video &amp; fotonya~</string>
+    <string name="dl_prog_title">Lagi ngunduh</string>
+    <string name="dl_prog_sub">Jangan ditutup dulu ya bub~</string>
+    <string name="dl_prog_pct">%1$d%% • jangan ditutup dulu ya bub~</string>
+    <string name="dl_done">Yeay, udah kelar bub! Cek folder Download/MuuiShortlinks 💕</string>
+    <string name="dl_failed">Yah, unduhannya gagal bub 🥹 coba Ambil Media lagi ya</string>
+    <!-- Auto Update -->
+    <string name="update_badge">✦  UPDATE TERSEDIA  ✦</string>
+    <string name="update_title">Ada versi baru nih! ✨</string>
+    <string name="update_sub">Perbarui dulu yaa biar semua fitur lancar dan aman.</string>
+    <string name="update_current">Versi saat ini</string>
+    <string name="update_latest">Versi terbaru</string>
+    <string name="update_changelog_title">Yang baru di versi ini</string>
+    <string name="update_btn">Update Sekarang</string>
+    <string name="update_btn_downloading">Mengunduh… %1$d%%</string>
+    <string name="update_btn_retry">Coba Lagi</string>
+    <string name="update_status_downloading">Lagi ngunduh update, jangan ditutup dulu yaa~</string>
+    <string name="update_status_permission">Izinkan MuuiShortlinks memasang aplikasi, lalu kembali ke sini yaa~</string>
+    <string name="update_status_installer">Ikuti petunjuk installer buat menyelesaikan update ya bub~</string>
+    <string name="update_err_generic">Yah, update gagal diunduh 🥹 Cek koneksi internet lalu coba lagi.</string>
+    <string name="update_err_permission">Nggak bisa buka pengaturan izin. Aktifkan "Pasang aplikasi tidak dikenal" untuk MuuiShortlinks secara manual.</string>
+    <string name="update_err_installer">Installer Android nggak bisa dibuka di perangkat ini 🥹</string>
+    <!-- Notifikasi bypass -->
+    <string name="ch_progress_name">Proses bypass</string>
+    <string name="ch_progress_desc">Tanda kalau MuuiShortlinks lagi nge-bypass link di latar belakang</string>
+    <string name="ch_done_name">Hasil bypass</string>
+    <string name="ch_done_desc">Kabar kalau bypass link udah berhasil atau gagal</string>
+    <string name="notif_progress_title">Lagi nge-bypass link… ✨</string>
+    <string name="notif_progress_text">Tenang bub, tetap jalan di latar belakang kok~ 🌷</string>
+    <string name="notif_action_copy">Salin</string>
+    <string name="notif_action_open">Buka</string>
+    <string name="notif_fail_title">Yah, bypass-nya gagal 🥹</string>
+    <string name="notif_granted">Yeay, makasih bub! Nanti aku kabarin kalau udah kelar~ 💕</string>
+    <string name="notif_denied">Yah, notifikasinya nggak diizinin 🥺 Nyalain di Pengaturan biar dapet kabar yaa</string>
+    <string-array name="notif_success_titles">
+        <item>Yeay, bypass berhasil! 🎉</item>
+        <item>Horeee, linknya udah kebuka! ✨</item>
+        <item>Tadaa~ udah kelar bub! 💖</item>
+        <item>Misi sukses, bub! 🌸</item>
+    </string-array>
+    <string-array name="notif_success_bodies">
+        <item>Link tujuannya udah siap nih, ketuk buat lihat yaa 🥰</item>
+        <item>Gampang banget kaaan? Yuk salin atau langsung buka linknya~ 🌷</item>
+        <item>Berhasil dibukain dong! Jangan lupa disalin yaa bub 💕</item>
+        <item>Sini sini, link kamu udah matang dan siap disantap 🍡</item>
+    </string-array>
+</resources>

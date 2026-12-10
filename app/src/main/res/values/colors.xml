@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Palet MUUI ===== -->
+    <color name="muui_dark_cherry">#21040B</color>
+    <color name="muui_deep_burgundy">#5A0819</color>
+    <color name="muui_blood_red">#9C0723</color>
+    <color name="muui_crimson">#DB062E</color>
+    <color name="muui_hot_pink">#EA2158</color>
+    <color name="muui_raspberry">#E34D74</color>
+    <color name="muui_candy_pink">#EC678F</color>
+    <color name="muui_soft_blush">#EF95AF</color>
+    <color name="muui_baby_pink">#F8B1CA</color>
+    <color name="muui_pearl_white">#FFF5F8</color>
+
+    <!-- ===== Warna semantik yang dipakai UI ===== -->
+    <color name="ic_launcher_background">#21040B</color>
+    <color name="bg">#21040B</color>
+    <color name="bg_top">#5A0819</color>
+    <color name="surface">#330712</color>
+    <color name="surface_2">#43091A</color>
+    <color name="stroke">#7A1236</color>
+    <color name="accent">#EA2158</color>
+    <color name="accent_dark">#DB062E</color>
+    <color name="on_accent">#FFF5F8</color>
+    <color name="text_primary">#FFF5F8</color>
+    <color name="text_secondary">#D8A2B5</color>
+    <color name="error_bg">#3D0714</color>
+    <color name="error_text">#F8B1CA</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>
