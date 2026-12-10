@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:fillViewport="true" android:background="@drawable/bg_welcome_dialog"
+    android:paddingStart="22dp" android:paddingTop="24dp" android:paddingEnd="22dp" android:paddingBottom="22dp">
+
+    <LinearLayout android:id="@+id/updateContent" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:background="@drawable/bg_expired_badge" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp" android:text="@string/update_badge"
+            android:textColor="@color/accent" android:textSize="10sp" android:textStyle="bold"
+            android:letterSpacing="0.08"/>
+
+        <ImageView android:id="@+id/imgUpdateAvatar" android:layout_width="84dp" android:layout_height="84dp" android:layout_marginTop="16dp"
+            android:contentDescription="@null" android:src="@drawable/toast_avatar"/>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:gravity="center" android:text="@string/update_title"
+            android:textColor="@color/text_primary" android:textSize="20sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:gravity="center" android:text="@string/update_sub"
+            android:textColor="@color/text_secondary" android:textSize="13sp"/>
+
+        <!-- Versi saat ini -> versi terbaru -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal"
+                android:background="@drawable/bg_update_box" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/update_current" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                <TextView android:id="@+id/tvCurrentVersion" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvUpdateArrow" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingStart="10dp" android:paddingEnd="10dp" android:text="→"
+                android:textColor="@color/accent" android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal"
+                android:background="@drawable/bg_update_box" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/update_latest" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                <TextView android:id="@+id/tvLatestVersion" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" android:textColor="@color/accent" android:textSize="16sp" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Changelog -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:text="@string/update_changelog_title"
+            android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvChangelog" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:background="@drawable/bg_update_box" android:padding="14dp"
+            android:lineSpacingExtra="4dp" android:textColor="@color/text_secondary" android:textSize="12.5sp"/>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/updateProgress" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:visibility="gone"
+            app:indicatorColor="@color/accent" app:trackColor="@color/stroke"
+            app:trackCornerRadius="4dp" app:trackThickness="6dp"/>
+
+        <TextView android:id="@+id/tvUpdateStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:gravity="center" android:visibility="gone"
+            android:textColor="@color/text_secondary" android:textSize="12sp"/>
+
+        <!-- Satu-satunya tombol: tidak ada "Nanti saja" -->
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnUpdateNow"
+            android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="20dp"
+            android:text="@string/update_btn" android:textAllCaps="false" android:textColor="@color/on_accent"
+            android:textSize="14sp" android:textStyle="bold" app:backgroundTint="@color/accent" app:cornerRadius="16dp"/>
+    </LinearLayout>
+</ScrollView>
