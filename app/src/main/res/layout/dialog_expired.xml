@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:fillViewport="true" android:background="@drawable/bg_expired_dialog" android:padding="22dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:background="@drawable/bg_expired_badge" android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:paddingTop="7dp" android:paddingBottom="7dp" android:text="✦  ACCESS UPDATE  ✦"
+            android:textColor="@color/accent" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.10"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:gravity="center" android:text="🌙" android:textSize="42sp"/>
+        <TextView android:id="@+id/expiredTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center" android:text="Yahh, masa aktifnya habis!"
+            android:textColor="@color/text_primary" android:textSize="21sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:gravity="center" android:text="Versi lama pamit dulu, yaa 🥺"
+            android:textColor="@color/accent" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/expiredMessage" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:gravity="center" android:lineSpacingExtra="5dp"
+            android:text="Masa pakai MuuiShortlinks untuk versi ini udah selesai."
+            android:textColor="@color/text_secondary" android:textSize="14sp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnJoinUpdate"
+            android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="24dp"
+            android:text="Cek Update Terbaru  ↗" android:textAllCaps="false" android:textColor="@color/on_accent"
+            android:textSize="14sp" android:textStyle="bold" app:backgroundTint="@color/accent" app:cornerRadius="16dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:gravity="center"
+            android:text="Makasih udah nemenin MuuiShortlinks sejauh ini ♡"
+            android:textColor="@color/text_secondary" android:textSize="11sp"/>
+    </LinearLayout>
+</ScrollView>

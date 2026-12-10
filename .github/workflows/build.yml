@@ -1,0 +1,190 @@
+name: Build MuuiShortlinks APK
+
+on:
+  push:
+    branches: ["main", "master"]
+    tags: ["v*.*.*"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+# Dibutuhkan agar job bisa membuat GitHub Release (sumber Auto Update di aplikasi)
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # butuh riwayat commit/tag untuk changelog
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      # Auto Update: versi aplikasi diambil dari tag (v2.2.3 -> versionName 2.2.3),
+      # dan repo GitHub ditanam ke BuildConfig supaya aplikasi tahu harus cek ke mana.
+      - name: Resolve app version
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REPOSITORY" != "kuroaka899/finalmyui" ]]; then
+            echo "Workflow ini seharusnya dijalankan dari kuroaka899/finalmyui, bukan $GITHUB_REPOSITORY"
+            exit 1
+          fi
+          ARGS="-PgithubRepo=${GITHUB_REPOSITORY}"
+          echo "Auto Update repository: ${GITHUB_REPOSITORY}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "Format tag harus vMAJOR.MINOR.PATCH, mis. v2.2.3 (dapat: $GITHUB_REF_NAME)"
+              exit 1
+            fi
+            VERSION="${GITHUB_REF_NAME#v}"
+            ARGS="$ARGS -PappVersionName=$VERSION"
+            echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
+          fi
+          echo "GRADLE_ARGS=$ARGS" >> "$GITHUB_ENV"
+
+      - name: Build Debug APK
+        run: gradle assembleDebug $GRADLE_ARGS --no-daemon --stacktrace
+
+      - name: Build Release APK
+        run: gradle assembleRelease $GRADLE_ARGS --no-daemon --stacktrace
+
+      - name: Prepare signing files
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          test -n "$KEYSTORE_BASE64"
+          test -n "$KEYSTORE_PASSWORD"
+          test -n "$KEY_ALIAS"
+          test -n "$KEY_PASSWORD"
+
+          mkdir -p "$RUNNER_TEMP/signing"
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode \
+            > "$RUNNER_TEMP/signing/release.jks"
+
+          printf '%s' "$KEYSTORE_PASSWORD" \
+            > "$RUNNER_TEMP/signing/store.pass"
+
+          printf '%s' "$KEY_PASSWORD" \
+            > "$RUNNER_TEMP/signing/key.pass"
+
+          test -s "$RUNNER_TEMP/signing/release.jks"
+
+      - name: Sign Release APK
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+
+          APKSIGNER=$(find "$SDK/build-tools" \
+            -type f -name apksigner | sort -V | tail -n 1)
+
+          test -n "$APKSIGNER"
+
+          INPUT_APK=$(find app/build/outputs/apk/release \
+            -maxdepth 1 -type f -name '*.apk' | head -n 1)
+
+          test -n "$INPUT_APK"
+
+          mkdir -p dist
+
+          "$APKSIGNER" sign \
+            --ks "$RUNNER_TEMP/signing/release.jks" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "file:$RUNNER_TEMP/signing/store.pass" \
+            --key-pass "file:$RUNNER_TEMP/signing/key.pass" \
+            --out dist/MuuiShortlinks-release.apk \
+            "$INPUT_APK"
+
+          # --print-certs menampilkan SHA-256 sertifikat. Nilai ini harus SAMA di
+          # setiap rilis agar update bisa menimpa versi yang sudah terpasang.
+          "$APKSIGNER" verify --verbose --print-certs \
+            dist/MuuiShortlinks-release.apk
+
+      # Pengaman Auto Update: APK rilis harus punya applicationId yang sama dengan
+      # aplikasi terpasang, dan (pada build tag) versinya harus sama dengan tag.
+      - name: Verify release APK (applicationId and version)
+        run: |
+          set -euo pipefail
+
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          AAPT2=$(find "$SDK/build-tools" -type f -name aapt2 | sort -V | tail -n 1)
+          test -n "$AAPT2"
+
+          BADGING=$("$AAPT2" dump badging dist/MuuiShortlinks-release.apk | grep '^package:')
+          echo "$BADGING"
+
+          echo "$BADGING" | grep -q "name='com.muui.shortlinks'" \
+            || { echo "applicationId berubah! Update tidak akan bisa menimpa versi lama."; exit 1; }
+
+          if [ -n "${APP_VERSION:-}" ]; then
+            echo "$BADGING" | grep -q "versionName='${APP_VERSION}'" \
+              || { echo "versionName APK tidak sama dengan tag (${APP_VERSION})."; exit 1; }
+          fi
+
+      - name: Rename Debug APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/*.apk \
+            dist/MuuiShortlinks-debug.apk
+
+      # Isi changelog di popup update diambil dari body GitHub Release ini.
+      - name: Generate release notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          # Utamakan bagian versi yang sesuai dari CHANGELOG.md.
+          if [ -f CHANGELOG.md ]; then
+            awk -v heading="## [$VERSION]" '
+              index($0, heading) == 1 { found=1; next }
+              found && /^## \[/ { exit }
+              found { print }
+            ' CHANGELOG.md | sed '/^[[:space:]]*$/d' > release-notes.md
+          fi
+          # Jika belum ada entri changelog untuk tag ini, gunakan pesan commit.
+          if [ ! -s release-notes.md ]; then
+            PREV=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+            if [ -n "$PREV" ]; then RANGE="$PREV..$GITHUB_REF_NAME"; else RANGE="$GITHUB_REF_NAME"; fi
+            git log "$RANGE" --no-merges --pretty='- %s' | head -n 20 > release-notes.md
+          fi
+          if [ ! -s release-notes.md ]; then
+            echo "- Perbaikan bug dan peningkatan performa." > release-notes.md
+          fi
+          cat release-notes.md
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MuuiShortlinks-APK
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          body_path: release-notes.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
